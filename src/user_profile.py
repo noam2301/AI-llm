@@ -1,14 +1,15 @@
-from pydantic import BaseModel, Field
+from dataclasses import dataclass
 
-class UserProfile(BaseModel):
+@dataclass
+class UserProfile:
     """
     Represents a user's language learning profile.
-    Uses Pydantic for data validation.
+    Uses Python's built-in dataclass.
     """
-    language: str = Field(..., description="The target language to learn (e.g., 'Spanish', 'Japanese')")
-    current_level: str = Field(..., description="Current proficiency level (e.g., 'Absolute Beginner', 'A2', 'Intermediate')")
-    target_level: str = Field(..., description="Desired proficiency level (e.g., 'Conversational', 'B2', 'Fluent')")
-    time_commitment: str = Field(..., description="Time user can commit (e.g., '30 minutes a day', '2 hours on weekends')")
+    language: str
+    current_level: str
+    target_level: str
+    time_commitment: str
 
     def __str__(self) -> str:
         return (f"Target Language: {self.language}\n"
